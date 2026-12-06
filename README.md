@@ -36,6 +36,15 @@ original pretrained model or a baseline.
 Diffusion uses OpenRAIL-M). Read [`docs/model_licenses.md`](docs/model_licenses.md) before reusing them.
 More detail: [`docs/deployment.md`](docs/deployment.md) and [`docs/model_provenance.md`](docs/model_provenance.md).
 
+**Live demo video:**
+
+<!-- TODO: once docs/demo.gif is committed and the YouTube link is known, replace this comment with:
+
+[![Live demo of the PlantSR restoration app](docs/demo.gif)](YOUTUBE_LINK)
+
+[Watch the full demo on YouTube](YOUTUBE_LINK)
+-->
+
 ## 1. Project scope
 
 We will build a plant image restoration system covering four tasks, fine-tune pretrained models on PlantSR, and connect the models to a web application. Fine-tuning will be performed.
