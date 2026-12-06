@@ -10,3 +10,4 @@ plantsr_sr/manifest.json
 *.pth
 *.pt
 *.safetensors
+PlantSR_models.zip

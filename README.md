@@ -6,6 +6,36 @@ A three-person project using the PlantSR dataset to fine-tune pretrained generat
 
 **Final submission deadline:** Monday, December 7, 2026.
 
+## Quickstart
+
+Needs Python 3.12 and an NVIDIA GPU (a Colab T4 also works with `notebooks/PlantSR_App_Integration.ipynb`).
+
+```bash
+git clone https://github.com/pwang4-LBNL/AAI521-Group1-PlantSR-Restoration.git
+cd AAI521-Group1-PlantSR-Restoration
+python -m venv .venv && source .venv/bin/activate        # Windows: .venv\Scripts\activate
+pip install torch torchvision                            # use the CUDA index for your GPU (docs/deployment.md)
+pip install -r app/requirements.txt
+
+# 1. Install the four fine-tuned models (public Google Drive) plus the original pretrained models (Hugging Face)
+python scripts/install_checkpoints.py --download-bundle --pretrained
+python scripts/install_checkpoints.py --status           # * = default method, ! = not installed
+
+# 2. Start the app, then open http://localhost:7860
+python app/app.py --port 7860 --preload
+```
+
+The [Drive file](https://drive.google.com/file/d/1hTnLt_NJrTnlCpKL6ueAldL8PjFGrb-j/view?usp=sharing)
+`PlantSR_models.zip` holds the denoising, colorization, super-resolution and inpainting (LoRA) weights plus
+`LICENSES.md`; the script verifies their checksums. `--pretrained` adds about 3 GB of original models
+(Restormer, DDColor, HAT-L and Stable Diffusion 1.5 inpainting). If the script cannot reach Drive, download the
+zip in a browser and pass it with `--bundle`. Missing weights never stop the app; that task falls back to the
+original pretrained model or a baseline.
+
+**Licenses:** the fine-tuned weights inherit their base models' terms (Restormer is non-commercial, Stable
+Diffusion uses OpenRAIL-M). Read [`docs/model_licenses.md`](docs/model_licenses.md) before reusing them.
+More detail: [`docs/deployment.md`](docs/deployment.md) and [`docs/model_provenance.md`](docs/model_provenance.md).
+
 ## 1. Project scope
 
 We will build a plant image restoration system covering four tasks, fine-tune pretrained models on PlantSR, and connect the models to a web application. Fine-tuning will be performed.
@@ -30,7 +60,7 @@ Sharper or more colorful outputs do not necessarily contain accurate botanical d
 | --- | --- | --- | --- | --- |
 | A | Peng Wang | Super-resolution | Data preparation and splits, shared evaluation, botanical detail analysis, report coordination | Ali |
 | B | Jinyuan He | Denoising and colorization | GitHub code organization, updates, code review, automated checks and reproducibility | Peng |
-| C | Ali Abdul-Haneed | Inpainting | Application development, model integration, deployment and user testing | Jinyuan |
+| C | Ali Abdul-Hameed | Inpainting | Application development, model integration, deployment and user testing | Jinyuan |
 
 Each member can choose suitable pretrained models from Hugging Face and use the training framework that best fits their tasks and available hardware. Jinyuan can use different models and training frameworks for denoising and colorization. Sharing code is optional.
 
@@ -101,52 +131,41 @@ Select checkpoints and settings using validation data before final testing. Keep
 - **December 6:** Review all files and links, complete the inventory DOCX and verify instructor access.
 - **Monday, December 7:** Submit the final team project package.
 
-### Final submission package
-
-| Deliverable | File or link |
-| --- | --- |
-| Written report and appendix | `PlantSR_Final_Report.pdf`, including the appendix; list any separate appendix files if used |
-| Code base | GitHub repository link for `AAI521-PlantSR-Restoration` |
-| Team presentation video | `PlantSR_Presentation.mp4` and a video link if applicable |
-| Final deliverable inventory | `Final_Deliverable_Inventory.docx`, submitted with the final team assignment |
-
-The inventory Word document will list the team name and **Peng Wang, Jinyuan He and Ali Abdul-Haneed**, followed by the report/appendix filenames, code repository link, and presentation video filename/link under the three deliverable headings.
-
 ## 4. Teammate task checklists
 
 ### A — Peng Wang
 
-- [ ] **A1:** Audit image readability, dimensions, orientation and duplicate/near-duplicate content.
-- [ ] **A2:** Freeze split manifests and stable source-image IDs, including the source folder when filenames overlap.
-- [ ] **A3:** Provide aligned HR/LR pairs and shared degradation/metadata conventions.
-- [ ] **A4:** Select an SR model; run Bicubic and original pretrained-model baselines.
-- [ ] **A5:** Fine-tune SR, verify checkpoint reload and select the checkpoint using validation data.
-- [ ] **A6:** Implement shared per-image metrics, comparison tables and botanical detail analysis.
-- [ ] **A7:** Review Jinyuan's training/evaluation and coordinate the final report and inventory.
-- [ ] **A8:** Write the problem, data, SR and evaluation sections; prepare slides and record the associated presentation.
+- [x] **A1:** Audit image readability, dimensions, orientation and duplicate/near-duplicate content.
+- [x] **A2:** Freeze split manifests and stable source-image IDs, including the source folder when filenames overlap.
+- [x] **A3:** Provide aligned HR/LR pairs and shared degradation/metadata conventions.
+- [x] **A4:** Select an SR model; run Bicubic and original pretrained-model baselines.
+- [x] **A5:** Fine-tune SR, verify checkpoint reload and select the checkpoint using validation data.
+- [x] **A6:** Implement shared per-image metrics, comparison tables and botanical detail analysis.
+- [x] **A7:** Review Jinyuan's training/evaluation and coordinate the final report and inventory.
+- [x] **A8:** Write the problem, data, SR and evaluation sections; prepare slides and record the associated presentation.
 
 ### B — Jinyuan He
 
-- [ ] **B1:** Select suitable denoising and colorization models, using separate frameworks where helpful.
-- [ ] **B2:** Prepare each model's paired-data loader, training configuration and checkpoint workflow.
-- [ ] **B3:** Fine-tune denoising and evaluate across the specified noise strengths.
-- [ ] **B4:** Fine-tune colorization and assess reference color error and visual quality.
-- [ ] **B5:** Supply task-specific checkpoints, inference wrappers, configurations and training logs.
-- [ ] **B6:** Lead GitHub code organization and maintenance; review pull requests and monitor formatting, lint and functional checks.
-- [ ] **B7:** Review Ali's inpainting code and verify installation, checkpoint loading and inference from a clean environment.
-- [ ] **B8:** Finalize dependencies, run instructions and repository documentation with the team.
-- [ ] **B9:** Write the denoising, colorization and code implementation sections; prepare slides and record the associated presentation.
+- [x] **B1:** Select suitable denoising and colorization models, using separate frameworks where helpful.
+- [x] **B2:** Prepare each model's paired-data loader, training configuration and checkpoint workflow.
+- [x] **B3:** Fine-tune denoising and evaluate across the specified noise strengths.
+- [x] **B4:** Fine-tune colorization and assess reference color error and visual quality.
+- [x] **B5:** Supply task-specific checkpoints, inference wrappers, configurations and training logs.
+- [x] **B6:** Lead GitHub code organization and maintenance; review pull requests and monitor formatting, lint and functional checks.
+- [x] **B7:** Review Ali's inpainting code and verify installation, checkpoint loading and inference from a clean environment.
+- [x] **B8:** Finalize dependencies, run instructions and repository documentation with the team.
+- [x] **B9:** Write the denoising, colorization and code implementation sections; prepare slides and record the associated presentation.
 
-### C — Ali Abdul-Haneed
+### C — Ali Abdul-Hameed
 
-- [ ] **C1:** Select an inpainting model; generate masks and verify covered-area ratios and alignment.
-- [ ] **C2:** Fine-tune inpainting and evaluate missing regions and boundary failures.
-- [ ] **C3:** Build upload, task selection, mask handling, preview, processing status and download features.
-- [ ] **C4:** Integrate all four model handlers through the common interface and manage GPU memory and request concurrency.
-- [ ] **C5:** Lead application deployment; document startup steps and verify access and inference from a second device.
-- [ ] **C6:** Lead user testing, summarize feedback, implement improvements and retest the application.
-- [ ] **C7:** Review Peng's data/SR work and support training on the available GPU resources.
-- [ ] **C8:** Write the inpainting, application, deployment and user-testing sections; prepare slides and record the application demo.
+- [x] **C1:** Select an inpainting model; generate masks and verify covered-area ratios and alignment.
+- [x] **C2:** Fine-tune inpainting and evaluate missing regions and boundary failures.
+- [x] **C3:** Build upload, task selection, mask handling, preview, processing status and download features.
+- [x] **C4:** Integrate all four model handlers through the common interface and manage GPU memory and request concurrency.
+- [x] **C5:** Lead application deployment; document startup steps and verify access and inference from a second device.
+- [x] **C6:** Lead user testing, summarize feedback, implement improvements and retest the application.
+- [x] **C7:** Review Peng's data/SR work and support training on the available GPU resources.
+- [x] **C8:** Write the inpainting, application, deployment and user-testing sections; prepare slides and record the application demo.
 
 ## 5. Dataset and paired inputs
 
@@ -203,6 +222,16 @@ For each task, keep a copy of its original pretrained checkpoint for the before/
 3. Adjust batch size, learning rate and training duration using validation results and available GPU memory.
 4. Fine-tune the selected model and save checkpoints, configurations and training logs.
 5. Select the final checkpoint on validation data and evaluate it against the original pretrained model on identical test inputs.
+
+**Training and evaluation notebooks** (each runs in Google Colab; see `docs/model_provenance.md`):
+
+| Task | Notebook | Owner |
+| --- | --- | --- |
+| Data preparation | `notebooks/PlantSR_Preprocessing_Center256.ipynb` | Peng |
+| Super-resolution | `notebooks/PlantSR_x4_Super_Resolution_Colab_combined_final.ipynb` | Peng |
+| Denoising and colorization | `notebooks/PlantSR_Denoise_Colorize_Finetune.ipynb` | Jinyuan |
+| Inpainting | `notebooks/PlantSR_Inpainting_Week1_Final.ipynb`, `notebooks/PlantSR_Inpainting_C2_Finetune.ipynb` | Ali |
+| Application check | `notebooks/PlantSR_App_Integration.ipynb` | Ali |
 
 **Starting configurations**
 
@@ -289,7 +318,8 @@ Keep full datasets, large checkpoints, video files, credentials and temporary up
 
 ## 10. Collaboration
 
-- Use short task branches such as `feat/sr`, `feat/denoise`, `feat/colorize`, `feat/inpaint` and `feat/app`.
-- Open focused pull requests with a description, validation results and reproduction steps.
-- Have another teammate review before merging; Jinyuan will coordinate code review and monitor repository checks.
-
+- **Peng Wang:** conceived the project and organized the GitHub repository; preprocessed PlantSR (splits and crops); led super-resolution (paired data, model selection, fine-tuning, evaluation).
+- **Jinyuan He:** led denoising and colorization and the repository's code organization, pull-request review and reproducibility checks.
+- **Ali Abdul-Hameed:** led inpainting (masks, evaluation, LoRA fine-tuning) and the Flask web application, including deployment checks and user testing.
+- Work happens on short task branches (`feat/sr`, `feat/denoise`, `feat/colorize`, `feat/inpaint`, `feat/app`), merged through focused pull requests reviewed by another teammate.
+- AI assistants (Claude, ChatGPT) helped with coding, debugging and drafting; each author reviewed the outputs and checked reported numbers against saved results.
