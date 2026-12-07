@@ -34,8 +34,8 @@ Requirements pin the versions the task owners trained with (`spandrel 0.4.2`, `s
 ## 2. Model weights
 
 Weights are never committed (see `.gitignore`). The simplest route is the single team bundle:
-`python scripts/install_checkpoints.py --download-bundle` (build it with
-`scripts/make_model_bundle.py`; licenses in `docs/model_licenses.md`). Or install the files one by one:
+`python scripts/install_checkpoints.py --download-bundle` (licenses in `docs/model_licenses.md`).
+Or install the files one by one:
 
 | Task | File in Drive | Owner |
 | --- | --- | --- |

@@ -6,7 +6,7 @@
     python scripts/install_checkpoints.py --denoise Denoise.zip --colorize Colorize.zip \
         --sr PlantSR_x4_app.zip --inpaint-lora lora_trial/
 
-One-bundle layout (build it with scripts/make_model_bundle.py)
+One-bundle layout
   PlantSR_models/{denoise/best.pth, colorize/best.pth, super_resolution/plantsr_sr/, inpainting/lora/, LICENSES.md}
 
 Accepted inputs
