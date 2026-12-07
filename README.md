@@ -38,12 +38,9 @@ More detail: [`docs/deployment.md`](docs/deployment.md) and [`docs/model_provena
 
 **Live demo video:**
 
-<!-- TODO: once docs/demo.gif is committed and the YouTube link is known, replace this comment with:
+[![Live demo of the PlantSR restoration app](https://img.youtube.com/vi/3pm4gTVlwa4/hqdefault.jpg)](https://www.youtube.com/watch?v=3pm4gTVlwa4)
 
-[![Live demo of the PlantSR restoration app](docs/demo.gif)](YOUTUBE_LINK)
-
-[Watch the full demo on YouTube](YOUTUBE_LINK)
--->
+[Watch the full demo on YouTube](https://www.youtube.com/watch?v=3pm4gTVlwa4)
 
 ## 1. Project scope
 
