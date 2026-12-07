@@ -42,7 +42,11 @@ More detail: [`docs/deployment.md`](docs/deployment.md) and [`docs/model_provena
 
 [Watch the full demo on YouTube](https://www.youtube.com/watch?v=3pm4gTVlwa4)
 
-**Team presentation:** [Watch the team presentation on YouTube](https://youtu.be/01zF1cVROPA)
+**Team presentation:**
+
+[![Team presentation of the PlantSR restoration project](https://img.youtube.com/vi/01zF1cVROPA/hqdefault.jpg)](https://youtu.be/01zF1cVROPA)
+
+[Watch the team presentation on YouTube](https://youtu.be/01zF1cVROPA)
 
 ## 1. Project scope
 
