@@ -42,6 +42,8 @@ More detail: [`docs/deployment.md`](docs/deployment.md) and [`docs/model_provena
 
 [Watch the full demo on YouTube](https://www.youtube.com/watch?v=3pm4gTVlwa4)
 
+**Team presentation:** [Watch the team presentation on YouTube](https://youtu.be/01zF1cVROPA)
+
 ## 1. Project scope
 
 We will build a plant image restoration system covering four tasks, fine-tune pretrained models on PlantSR, and connect the models to a web application. Fine-tuning will be performed.
