@@ -218,7 +218,7 @@ Model selection is flexible. Each task owner will choose a pretrained generative
 
 | Task | Owner | Model selection and adaptation |
 | --- | --- | --- |
-| Super-resolution | Peng | A pretrained 4× SR generator, such as [Real-ESRGAN](https://huggingface.co/kornia/real_esrgan); fine-tune on aligned LR/HR pairs |
+| Super-resolution | Peng | A pretrained 4× SR generator, such as [Real-ESRGAN](https://huggingface.co/kornia/real_esrgan) and [HAT-L_SRx4](https://huggingface.co/halffried/gyre_upscalers/tree/main/hat_lx4); fine-tune on aligned LR/HR pairs |
 | Denoising | Jinyuan | A suitable pretrained generative restoration model; fine-tune on noisy/clean pairs |
 | Colorization | Jinyuan | A suitable pretrained colorization or conditional image-generation model; fine-tune on grayscale/color pairs |
 | Inpainting | Ali | A suitable pretrained inpainting or conditional image-generation model; fine-tune on masked/complete pairs |
