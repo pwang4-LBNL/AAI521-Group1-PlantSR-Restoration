@@ -19,6 +19,8 @@ transformers>=4.40
 accelerate>=0.30
 peft>=0.14
 # Model selection / evaluation only
+pandas>=2.0
+scipy>=1.11
 lpips==0.1.4
 pytest>=8
 gdown>=5                     # used by scripts/install_checkpoints.py --download-sr
