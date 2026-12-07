@@ -3,8 +3,8 @@
     python scripts/make_model_bundle.py            # uses what scripts/install_checkpoints.py installed
 
 Layout (read by `install_checkpoints.py --bundle` / `--download-bundle`):
-  PlantSR_models/denoise/{best.pth,LICENSE.txt}, colorize/{best.pth,LICENSE.txt},
-  super_resolution/plantsr_sr/{weights,manifest.json,*.py}, inpainting/lora/, LICENSES.md, SHA256SUMS.txt
+  PlantSR_models/denoise/best.pth, colorize/best.pth, super_resolution/plantsr_sr/{weights,manifest.json,*.py},
+  inpainting/lora/, LICENSES.md, SHA256SUMS.txt
 Upload the ZIP to Drive, share it as "Anyone with the link", then set BUNDLE_DRIVE_ID in
 scripts/install_checkpoints.py.
 """
@@ -35,8 +35,6 @@ def main() -> None:
         "denoise/best.pth": ROOT / "checkpoints/denoise/best.pth",
         "colorize/best.pth": ROOT / "checkpoints/colorize/best.pth",
         "LICENSES.md": ROOT / "docs/model_licenses.md",
-        "denoise/LICENSE.txt": ROOT / "docs/licenses/Restormer_LICENSE.txt",
-        "colorize/LICENSE.txt": ROOT / "docs/licenses/DDColor_LICENSE.txt",
     }
     for path in sorted((ROOT / "plantsr_sr").rglob("*")):
         if path.is_file() and "__pycache__" not in path.parts:
