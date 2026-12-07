@@ -6,7 +6,7 @@ Layout (read by `install_checkpoints.py --bundle` / `--download-bundle`):
   PlantSR_models/denoise/best.pth, colorize/best.pth, super_resolution/plantsr_sr/{weights,manifest.json,*.py},
   inpainting/lora/, LICENSES.md, SHA256SUMS.txt
 Upload the ZIP to Drive, share it as "Anyone with the link", then set BUNDLE_DRIVE_ID in
-scripts/install_checkpoints.py (or give users --drive-url).
+scripts/install_checkpoints.py.
 """
 from __future__ import annotations
 

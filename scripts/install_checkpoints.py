@@ -32,7 +32,7 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-# Public Drive file id of PlantSR_models.zip (shared as 'Anyone with the link'); --drive-url overrides it.
+# Public Drive file id of PlantSR_models.zip (shared as 'Anyone with the link').
 BUNDLE_DRIVE_ID = "1hTnLt_NJrTnlCpKL6ueAldL8PjFGrb-j"
 SR_DRIVE_ID = "1j4plR5Zc-MUNYD42HYTR-lCmgLLjZ-VA"  # Peng's PlantSR_x4_app.zip (docs/super_resolution.md)
 
@@ -134,19 +134,12 @@ def download_sr(target: Path) -> Path | None:
     return None
 
 
-def download_bundle(target: Path, drive_url: str | None) -> Path | None:
+def download_bundle(target: Path) -> Path | None:
     """Fetch the single models ZIP from Google Drive (shared as 'Anyone with the link')."""
-    source = drive_url or os.environ.get("PLANTSR_MODELS_URL") or BUNDLE_DRIVE_ID
-    if not source:
-        print("WARNING: no Drive link set. Pass --drive-url <link> (or set PLANTSR_MODELS_URL).")
-        return None
     try:
         import gdown
 
-        if source.startswith("http"):
-            gdown.download(url=source, output=str(target), quiet=False, fuzzy=True)
-        else:
-            gdown.download(id=source, output=str(target), quiet=False)
+        gdown.download(id=BUNDLE_DRIVE_ID, output=str(target), quiet=False)
         if target.is_file() and zipfile.is_zipfile(target):
             return target
         problem = "the download did not produce a ZIP file"
@@ -232,7 +225,6 @@ def main(argv=None) -> None:
     parser.add_argument("--inpaint-lora", type=Path)
     parser.add_argument("--bundle", type=Path, help="PlantSR_models.zip (or folder) holding all four models")
     parser.add_argument("--download-bundle", action="store_true", help="Download PlantSR_models.zip from Google Drive")
-    parser.add_argument("--drive-url", help="Drive link or file id for --download-bundle")
     parser.add_argument("--pretrained", action="store_true",
                         help="Also download the original pretrained models from Hugging Face (about 3 GB)")
     parser.add_argument("--force", action="store_true", help="Install even if a checksum differs")
@@ -243,7 +235,7 @@ def main(argv=None) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             work = Path(tmp)
             if args.download_bundle and not args.bundle:
-                args.bundle = download_bundle(work / "PlantSR_models.zip", args.drive_url)
+                args.bundle = download_bundle(work / "PlantSR_models.zip")
             if args.bundle:
                 install_bundle(args.bundle, work, cfg, args.force)
             if args.denoise:
