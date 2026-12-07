@@ -25,9 +25,9 @@ python scripts/install_checkpoints.py --status           # * = default method, !
 python app/app.py --port 7860 --preload
 ```
 
-The [Drive file](https://drive.google.com/file/d/1hTnLt_NJrTnlCpKL6ueAldL8PjFGrb-j/view?usp=sharing)
+The [Drive file](https://drive.google.com/file/d/1CLWsa2miV-bSyzwK1wirQCk0HzYtLK8O/view?usp=sharing)
 `PlantSR_models.zip` holds the denoising, colorization, super-resolution and inpainting (LoRA) weights plus
-`LICENSES.md`; the script verifies their checksums. `--pretrained` adds about 3 GB of original models
+`LICENSES.md` and the Restormer and DDColor license texts; the script verifies their checksums. `--pretrained` adds about 3 GB of original models
 (Restormer, DDColor, HAT-L and Stable Diffusion 1.5 inpainting). If the script cannot reach Drive, download the
 zip in a browser and pass it with `--bundle`. Missing weights never stop the app; that task falls back to the
 original pretrained model or a baseline.

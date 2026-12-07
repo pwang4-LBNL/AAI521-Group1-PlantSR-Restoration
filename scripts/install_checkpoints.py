@@ -33,7 +33,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 # Public Drive file id of PlantSR_models.zip (shared as 'Anyone with the link').
-BUNDLE_DRIVE_ID = "1hTnLt_NJrTnlCpKL6ueAldL8PjFGrb-j"
+BUNDLE_DRIVE_ID = "1CLWsa2miV-bSyzwK1wirQCk0HzYtLK8O"
 SR_DRIVE_ID = "1j4plR5Zc-MUNYD42HYTR-lCmgLLjZ-VA"  # Peng's PlantSR_x4_app.zip (docs/super_resolution.md)
 
 
