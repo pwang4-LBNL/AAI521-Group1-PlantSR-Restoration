@@ -7,8 +7,8 @@ legal advice; the linked source is authoritative.
 | Component | Used for | License | Source |
 | --- | --- | --- | --- |
 | PlantSR dataset | Training and evaluation data (not redistributed here) | CC BY 4.0, cite Jiang (2023) | <https://figshare.com/articles/dataset/PlantSR_Dataset/24648150> |
-| Restormer (`deepinv/Restormer`) | Denoising | Academic/non-commercial terms of the original Restormer code and weights; the Hugging Face card gives no license, so confirm at the source | <https://github.com/swz30/Restormer> |
-| DDColor (`piddnad/ddcolor_paper_tiny`) | Colorization | Apache-2.0 | <https://huggingface.co/piddnad/ddcolor_paper_tiny> |
+| Restormer (`deepinv/Restormer`) | Denoising | MIT License in the upstream repository since 2025-10-23 (it was academic/non-commercial before that); the `deepinv/Restormer` Hugging Face page states no license. Full text: `denoise/LICENSE.txt` | <https://github.com/swz30/Restormer> |
+| DDColor (`piddnad/ddcolor_paper_tiny`) | Colorization | Apache-2.0. Full text: `colorize/LICENSE.txt` | <https://huggingface.co/piddnad/ddcolor_paper_tiny> |
 | HAT-L | Super-resolution | Apache-2.0 (confirm for the `jaideepsingh/upscale_models` mirror) | <https://github.com/XPixelGroup/HAT> |
 | Real-ESRGAN (`kornia/real_esrgan`) | Super-resolution | BSD-3-Clause | <https://huggingface.co/kornia/real_esrgan> |
 | Stable Diffusion 1.5 inpainting | Inpainting (base model and LoRA) | CreativeML OpenRAIL-M, which restricts harmful uses and requires passing those restrictions on | <https://huggingface.co/stable-diffusion-v1-5/stable-diffusion-inpainting> |
@@ -17,7 +17,8 @@ legal advice; the linked source is authoritative.
 ## What this means for users
 
 - **Course and research use:** allowed for every component above, with attribution.
-- **Commercial use:** not cleared. Restormer's terms are non-commercial, and OpenRAIL-M carries use restrictions.
+- **Commercial use:** not cleared. OpenRAIL-M carries use restrictions, Restormer's earlier releases were
+  non-commercial and its Hugging Face mirror states no license, and the HAT-L mirror's license is unconfirmed.
 - **Redistribution:** keep this file with any copy of the weights and cite the base models and PlantSR.
 - **Downloads:** Hugging Face may ask you to accept a model's terms on its page before the first download.
   Accept them with the account you use, and run `huggingface-cli login` if a download is refused.

@@ -32,8 +32,8 @@ The [Drive file](https://drive.google.com/file/d/1hTnLt_NJrTnlCpKL6ueAldL8PjFGrb
 zip in a browser and pass it with `--bundle`. Missing weights never stop the app; that task falls back to the
 original pretrained model or a baseline.
 
-**Licenses:** the fine-tuned weights inherit their base models' terms (Restormer is non-commercial, Stable
-Diffusion uses OpenRAIL-M). Read [`docs/model_licenses.md`](docs/model_licenses.md) before reusing them.
+**Licenses:** the fine-tuned weights inherit their base models' terms (Restormer is MIT, DDColor is
+Apache-2.0, Stable Diffusion uses OpenRAIL-M; commercial use is not cleared). Read [`docs/model_licenses.md`](docs/model_licenses.md) before reusing them.
 More detail: [`docs/deployment.md`](docs/deployment.md) and [`docs/model_provenance.md`](docs/model_provenance.md).
 
 **Live demo video:**
