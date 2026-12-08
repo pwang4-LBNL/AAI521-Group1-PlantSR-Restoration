@@ -6,6 +6,11 @@ A three-person project using the PlantSR dataset to fine-tune pretrained generat
 
 **Final submission deadline:** Monday, December 7, 2026.
 
+## Videos
+
+- **Team presentation:** https://youtu.be/01zF1cVROPA
+- **Web app demo:** https://youtu.be/3pm4gTVlwa4
+
 ## Quickstart
 
 Needs Python 3.12 and an NVIDIA GPU (a Colab T4 also works with `notebooks/PlantSR_App_Integration.ipynb`).
